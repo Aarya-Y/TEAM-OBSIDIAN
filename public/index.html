@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Workforce Allocator — find, rank and assign the right people for urgent work without double-booking.">
+  <meta name="theme-color" content="#171F22">
+  <title>Sign in · Workforce Allocator</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#auth-card">Skip to sign in</a>
+  <div class="auth">
+    <section class="auth-hero" aria-labelledby="hero-title">
+      <div class="panel-lines" aria-hidden="true"></div>
+      <div class="optic" aria-hidden="true"></div>
+      <a class="brand" href="/">
+        <span class="lens" aria-hidden="true"></span>
+        <span class="brand-name">Workforce Allocator<small>Skills · Capacity · Teams</small></span>
+      </a>
+      <div class="stack">
+        <h1 id="hero-title">The right people for urgent work, in seconds.</h1>
+        <p class="lead">Rank every employee by skill, free capacity and experience, assign a whole team in one click, and never double-book someone who is already busy.</p>
+      </div>
+      <div class="hero-metrics">
+        <div><b>30,000</b><span>profiles scanned per search</span></div>
+        <div><b>&lt; 500 ms</b><span>to rank the best matches</span></div>
+        <div><b>0</b><span>double-bookings — capacity is re-checked</span></div>
+      </div>
+    </section>
+
+    <main class="auth-panel">
+      <div class="card auth-card" id="auth-card" tabindex="-1">
+        <div class="tabs" role="tablist" aria-label="Sign in or register">
+          <button role="tab" type="button" id="tab-login" aria-selected="true" aria-controls="panel-login">Sign in</button>
+          <button role="tab" type="button" id="tab-register" aria-selected="false" aria-controls="panel-register" tabindex="-1">Register as new employee</button>
+        </div>
+
+        <!-- Sign in -->
+        <section class="card-body" id="panel-login" role="tabpanel" aria-labelledby="tab-login">
+          <div class="stack">
+            <div>
+              <h2>Welcome back</h2>
+              <p class="muted small">Choose your role and sign in with your work email.</p>
+            </div>
+            <div id="login-alert" aria-live="assertive"></div>
+            <form id="login-form" class="form-grid" novalidate>
+              <fieldset>
+                <legend class="label">Sign in as</legend>
+                <div class="segmented full" id="role-group">
+                  <input type="radio" name="role" id="role-admin" value="admin">
+                  <label for="role-admin">Admin</label>
+                  <input type="radio" name="role" id="role-hr" value="hr" checked>
+                  <label for="role-hr">HR</label>
+                  <input type="radio" name="role" id="role-employee" value="employee">
+                  <label for="role-employee">Employee</label>
+                </div>
+              </fieldset>
+              <div class="field">
+                <label for="login-email">Work email</label>
+                <input class="input" id="login-email" name="email" type="email" autocomplete="username" required aria-describedby="login-email-err">
+                <span class="field-error" id="login-email-err"></span>
+              </div>
+              <div class="field">
+                <label for="login-password">Password</label>
+                <input class="input" id="login-password" name="password" type="password" autocomplete="current-password" required aria-describedby="login-password-err">
+                <span class="field-error" id="login-password-err"></span>
+              </div>
+              <button class="btn btn-primary btn-block" type="submit" id="login-submit">Sign in</button>
+            </form>
+            <div id="demo-box"></div>
+          </div>
+        </section>
+
+        <!-- Register -->
+        <section class="card-body" id="panel-register" role="tabpanel" aria-labelledby="tab-register" hidden>
+          <div class="stack">
+            <div>
+              <h2>Create your employee account</h2>
+              <p class="muted small">After you register you can add your skills, so HR can find you for the right work.</p>
+            </div>
+            <div id="register-alert" aria-live="assertive"></div>
+            <form id="register-form" class="form-grid" novalidate>
+              <div class="field">
+                <label for="reg-name">Full name<span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="reg-name" name="name" autocomplete="name" required maxlength="80" aria-describedby="reg-name-err">
+                <span class="field-error" id="reg-name-err"></span>
+              </div>
+              <div class="field">
+                <label for="reg-email">Work email<span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="reg-email" name="email" type="email" autocomplete="email" required aria-describedby="reg-email-err">
+                <span class="field-error" id="reg-email-err"></span>
+              </div>
+              <div class="field">
+                  <label for="reg-dept">Department<span class="req" aria-hidden="true">*</span></label>
+                  <select class="select" id="reg-dept" name="dept" required aria-describedby="reg-dept-err">
+                    <option value="">Choose…</option>
+                  </select>
+                  <span class="field-error" id="reg-dept-err"></span>
+              </div>
+              <div class="field">
+                <label for="reg-title">Job title<span class="req" aria-hidden="true">*</span></label>
+                <select class="select" id="reg-title" name="jobTitle" required disabled aria-describedby="reg-title-err">
+                  <option value="">Choose a department first</option>
+                </select>
+                <span class="field-error" id="reg-title-err"></span>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="reg-location">Location</label>
+                  <select class="select" id="reg-location" name="location"></select>
+                </div>
+                <div class="field">
+                  <label for="reg-exp">Years of experience<span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" id="reg-exp" name="experience" type="number" inputmode="numeric" min="0" max="40" step="1" value="0" required aria-describedby="reg-exp-err">
+                  <span class="field-error" id="reg-exp-err"></span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="reg-password">Password<span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="reg-password" name="password" type="password" autocomplete="new-password" required minlength="8" aria-describedby="reg-password-hint reg-password-err">
+                <span class="hint" id="reg-password-hint">At least 8 characters, with a letter and a number.</span>
+                <span class="field-error" id="reg-password-err"></span>
+              </div>
+              <button class="btn btn-primary btn-block" type="submit" id="register-submit">Create account</button>
+            </form>
+          </div>
+        </section>
+      </div>
+      <p class="auth-foot">Workforce Allocator · Sessions are private to this browser.</p>
+    </main>
+  </div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <script type="module" src="/js/login.js"></script>
+</body>
+</html>

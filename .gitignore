@@ -1,0 +1,17 @@
+# Dependencies (installed automatically by START-WINDOWS.bat / npm install)
+node_modules/
+
+# SQLite temporary files (the database itself, data/workforce.db, IS committed)
+data/*.db-wal
+data/*.db-shm
+data/*.db-journal
+
+# Local settings and secrets
+.env
+
+# Logs and OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini

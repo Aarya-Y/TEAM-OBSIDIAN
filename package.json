@@ -1,0 +1,19 @@
+{
+  "name": "workforce-allocator",
+  "version": "1.0.0",
+  "description": "Find, rank and assign the right people for urgent work in seconds \u2014 without double-booking.",
+  "private": true,
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "generate": "node scripts/generate-db.js 30000 --out data",
+    "seed": "node --disable-warning=ExperimentalWarning src/db/seed.js --reset",
+    "test": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 \"test/*.test.js\""
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

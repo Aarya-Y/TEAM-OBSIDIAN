@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171F22">
+  <title>Workforce Allocator</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="modulepreload" href="/js/core/dom.js">
+  <link rel="modulepreload" href="/js/core/api.js">
+  <link rel="modulepreload" href="/js/core/ui.js">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="boot" id="boot" role="status"><span class="lens" aria-hidden="true"></span><span>Loading Workforce Allocator…</span></div>
+  <div class="shell" id="shell" hidden>
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation"></aside>
+    <div class="scrim" id="scrim" hidden></div>
+    <div class="main-col">
+      <header class="topbar" id="topbar"></header>
+      <main class="content" id="main" tabindex="-1"></main>
+    </div>
+  </div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
